@@ -1,7 +1,6 @@
 import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import logo from '../assets/logo.png';
-import NavLinks from './constants/data';
 import navLinks from './constants/data';
 import { Link } from 'react-router-dom';
 
@@ -13,7 +12,7 @@ export default function Example() {
   return (
     <Disclosure
       as="nav"
-      className="fixed bg-[#121212] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/10 w-full top-0 h-20"
+      className="sticky bg-[#1e1e1e] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/10 w-full top-0 h-20"
     >
       <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
         <div className="relative flex h-16 items-center justify-between top-2">
