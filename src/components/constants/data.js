@@ -1,13 +1,10 @@
-const navLinks = [
+export const navLinks = [
   { name: "Home", path: "/" },
   { name: "Movies", path: "/movies" },
   { name: "Shows", path: "/shows" },
   { name: "Songs", path: "/songs" },
   { name: "Podcasts", path: "/podcasts" }
 ];
-
-export default navLinks;
-
 
 export const homeSliderItems = [
   // 🎬 Movies
@@ -79,4 +76,23 @@ export const homeSliderItems = [
     description: "Science-based tools for health and productivity.",
     host: "Andrew Huberman",
   },
+];
+
+export const genres = [
+  "Action",
+  "Adventure",
+  "Animation",
+  "Comedy",
+  "Crime",
+  "Documentary",
+  "Drama",
+  "Family",
+  "Fantasy",
+  "History",
+  "Horror",
+  "Music",
+  "Mystery",
+  "Romance",
+  "Science Fiction",
+  "Thriller",
 ];

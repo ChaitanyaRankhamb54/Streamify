@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react"; // arrows
-import homeSliderItems from "../constants/data";
+import { homeSliderItems } from "../constants/data";
 
 const HomeSlider = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
