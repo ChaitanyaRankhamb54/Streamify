@@ -1,7 +1,7 @@
 // src/components/MoviesSection.jsx
 import React from "react";
-import MovieCard from "./MovieCard";
-import { movieData } from "../constants/mediaDataset";
+import MovieCard from "../components/MovieCard";
+import { movieData } from "./mediaDataset";
 
 const MovieCategorySection = ({ genre }) => {
   return (

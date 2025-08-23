@@ -1,13 +1,23 @@
 import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { Bars3Icon, BellIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import logo from '../assets/logo.png';
-import { Link } from 'react-router-dom';
-import { navLinks } from './constants/data';
+import { Link, useNavigate } from 'react-router-dom';
+import { navLinks } from '../constants/data';
 function classNames(...classes) {
   return classes.filter(Boolean).join(' ')
 }
 
 export default function Example() {
+  const navigate = useNavigate();
+
+  const openLoginForm = () => {
+    navigate("/user/login");
+  };
+
+  const openSignUpForm = () => {
+    navigate("/user/signup");
+  };
+
   return (
     <Disclosure
       as="nav"
@@ -57,6 +67,7 @@ export default function Example() {
             <button
               type="button"
               className="relative rounded-md p-1 text-white hover:bg-[#1d4ed8] bg-[#2563eb] px-4 hidden sm:block"
+              onClick={openLoginForm}
             >
               Login
             </button>
@@ -64,6 +75,7 @@ export default function Example() {
             <button
               type="button"
               className="relative rounded-md p-1 text-white hover:bg-[#1d4ed8] bg-[#2563eb] px-4 hidden sm:block"
+              onClick={openSignUpForm}
             >
               Sign Up
             </button>
@@ -133,14 +145,16 @@ export default function Example() {
           <div className='flex items-center gap-4'>
             <button
               type="button"
-              className="relative rounded-md p-1 text-white hover:bg-[#1d4ed8] bg-[#2563eb] px-4 block sm:hidden"
+              className="relative rounded-md p-1 text-white hover:bg-indigo-700 bg-indigo-500 px-4 block sm:hidden"
+              onClick={openLoginForm}
             >
               Login
             </button>
 
             <button
               type="button"
-              className="relative rounded-md p-1 text-white hover:bg-[#1d4ed8] bg-[#2563eb] px-4 block sm:hidden"
+              className="relative rounded-md p-1 text-white hover:bg-indigo-700 bg-indigo-500 px-4 block sm:hidden"
+              onClick={openSignUpForm}
             >
               Sign Up
             </button>

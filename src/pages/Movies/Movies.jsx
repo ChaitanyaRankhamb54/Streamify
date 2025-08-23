@@ -1,8 +1,8 @@
 import React from 'react'
-import Navbar from '../Navbar';
-import SearchBar from '../SearchBar';
-import MovieCategorySection from './MovieCategorySection';
-import { genres } from '../constants/data';
+import Navbar from '../../components/Navbar';
+import SearchBar from '../../components/SearchBar';
+import MovieCategorySection from '../../constants/MovieCategorySection';
+import { genres } from '../../constants/data';
 
 const Movies = () => {
   return (

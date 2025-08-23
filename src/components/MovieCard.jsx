@@ -1,8 +1,18 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const MovieCard = ({ movie }) => {
+  const navigate = useNavigate();
+
+  const openMoviePlayer = () => {
+    navigate(`/Movies/${movie.id}`);
+  }
+
   return (
-    <div className="relative group w-[160px] h-[240px] rounded-xl overflow-hidden shadow-md cursor-pointer">
+    <div
+      className="relative group w-[160px] h-[240px] rounded-xl overflow-hidden shadow-md cursor-pointer"
+      onClick={openMoviePlayer}
+    >
       {/* Movie Poster */}
       <img
         src={movie.poster}
