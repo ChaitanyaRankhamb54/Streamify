@@ -1,7 +1,7 @@
 import React from 'react'
 import Navbar from '../../components/Navbar';
 import SearchBar from '../../components/SearchBar';
-import MovieCategorySection from '../../constants/MovieCategorySection';
+import MovieCategorySection from '../../components/Movies/MovieCategorySection';
 import { genres } from '../../constants/data';
 
 const Movies = () => {

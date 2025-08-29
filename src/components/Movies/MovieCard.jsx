@@ -10,7 +10,7 @@ const MovieCard = ({ movie }) => {
 
   return (
     <div
-      className="relative group w-[160px] h-[240px] rounded-xl overflow-hidden shadow-md cursor-pointer"
+      className="relative group w-[160px] h-[240px] rounded-xl overflow-hidden shadow-md cursor-pointer max-sm:w-[100px] max-sm:h-[160px] max-md:w-[120px] max-md:h-[180px] max-lg:w-[140px] max-lg:h-[220px]"
       onClick={openMoviePlayer}
     >
       {/* Movie Poster */}
@@ -25,7 +25,7 @@ const MovieCard = ({ movie }) => {
 
       {/* Movie Title */}
       <div className="absolute bottom-0 p-3 w-full text-start">
-        <p className="text-sm md:text-base font-semibold text-white truncate">
+        <p className="max-sm:text-[12px] max-md:text-[14px] max-lg:text-[16px] font-semibold text-white truncate">
           {movie.title}
         </p>
       </div>

@@ -5,8 +5,15 @@ import logo from "../../assets/logo.png";
 const Authentication = ({ formType }) => {
   const [isLogin, setIsLogin] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
-  const [logindata, setLogindata] = useState({ email: "", password: "" });
-  const [signupdata, setSignupdata] = useState({ username: "", email: "", password: "" });
+  const [logindata, setLogindata] = useState({
+    email: "",
+    password: ""
+  });
+  const [signupdata, setSignupdata] = useState({
+    username: "",
+    email: "",
+    password: ""
+  });
 
   const [emailError, setEmailError] = useState("");        // Email error message
   const [passwordError, setPasswordError] = useState("");  // Password error message
@@ -43,7 +50,7 @@ const Authentication = ({ formType }) => {
     return hasLength && hasUppercase && hasLowercase && hasNumber && hasSpecialChar;
   };
 
-  const handleSubmitForm = (e) => {
+  const handleSubmitForm = async (e) => {
     e.preventDefault();
 
     const email = isLogin ? logindata.email : signupdata.email;
@@ -61,9 +68,38 @@ const Authentication = ({ formType }) => {
       valid = false;
     }
 
+    const dataToSend = isLogin ? logindata : signupdata;
+
+    // Required fields
+    const requiredFields = isLogin
+      ? ["email", "password"]
+      : ["name", "email", "password"];
+
+    // Check for missing fields
+    const missingFields = requiredFields.filter(
+      (field) => !dataToSend[field] || dataToSend[field].trim() === ""
+    );
+
+    // if Form is valid, proceed with API call
     if (valid) {
-      console.log("Form submitted successfully");
-      // Proceed with login/signup logic
+      try {
+        const response = await fetch(`http://localhost:8000/user/${isLogin ? "login" : "signup"}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(isLogin ? logindata : signupdata),
+        });
+
+        const data = await response.json();
+        console.log(data);
+
+        if (response.ok) {
+          console.log("Form submitted successfully");
+        } else {
+          console.error("Error submitting form: ", data.message);
+        }
+      } catch (error) {
+        console.error("Network error:", error);
+      }
     }
   };
 
@@ -174,7 +210,7 @@ const Authentication = ({ formType }) => {
 
         {/* Social Login */}
         <div className="flex gap-4">
-          <button className="w-1/2 flex items-center justify-center gap-2 rounded-md border border-[#484848] bg-[#363636] px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 transition cursor-pointer">
+          <button className="w-1/2 flex items-center justify-center gap-2 rounded-md border border-[#484848] bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 transition cursor-pointer">
             <FaGoogle className="text-white/80" /> Google
           </button>
           <button className="w-1/2 flex items-center justify-center gap-2 rounded-md border border-[#484848] bg-[#363636] px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 transition cursor-pointer">

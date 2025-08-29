@@ -1,7 +1,9 @@
 import React from 'react'
 import CompanyLogo from '../../components/CompanyLogo'
-import MoviePlayer from '../../components/MoviePlayer'
+import MoviePlayer from '../../components/Movies/MoviePlayer'
 import { useParams } from 'react-router-dom';
+import MovieDetails from '../../components/Movies/MovieDetails';
+import Genres from '../../components/Genres';
 
 const SeeMovies = () => {
   const { id } = useParams();
@@ -9,6 +11,7 @@ const SeeMovies = () => {
     <>
       <CompanyLogo />
       <MoviePlayer id={id} />
+      <MovieDetails id={id} />
     </>
   )
 }

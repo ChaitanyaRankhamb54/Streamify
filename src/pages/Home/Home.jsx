@@ -11,7 +11,6 @@ const LoadingPage = () => {
       <Navbar />
       <SearchBar />
       <HomeSlider />
-      <LoginForm />
     </div>
   )
 }

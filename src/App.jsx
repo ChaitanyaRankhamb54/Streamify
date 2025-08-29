@@ -5,7 +5,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Shows from './pages/Shows/Shows'
 import Songs from './pages/Songs/Songs'
 import PodCasts from './pages/PodCasts/PodCasts'
-import MoviePlayer from './components/MoviePlayer'
+import MoviePlayer from './components/Movies/MoviePlayer'
 import SeeMovies from './pages/Movies/SeeMovies'
 import Authentication from './pages/Authentication/Authentication'
 
