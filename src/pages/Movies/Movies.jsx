@@ -8,7 +8,7 @@ const Movies = () => {
   return (
     <>
       <Navbar />
-      <SearchBar />
+      <SearchBar placeholder="Search movies..." />
       {genres.map((genre, index) => (
         <React.Fragment key={index}>
           <MovieCategorySection genre={genre} />
