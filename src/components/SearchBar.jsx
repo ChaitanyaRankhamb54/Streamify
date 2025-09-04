@@ -17,9 +17,21 @@ const SearchBar = ({ placeholder }) => {
     if (value.trim() === "") {
       setFiltered([]);
     } else {
-      const results = movieData.filter((movie) =>
-        movie.title.toLowerCase().includes(value)
-      );
+      const searchValue = value.toLowerCase().trim();
+      const results = movieData.filter((movie) => {
+        return (
+           movie.title.toLowerCase().includes(searchValue) 
+          // movie.genres.some((genre) =>
+          //   genre.toLowerCase() === searchValue
+          //  ) ||
+          //  movie.director.toLowerCase() === searchValue 
+          // movie.cast.some((actor) => {
+          //   const actorNameParts = actor.name.toLowerCase().split(" ");
+          //   return actorNameParts.some((parts) => parts.includes(searchValue))
+          // })
+        );
+      });
+
       setFiltered(results);
     }
   };
@@ -47,8 +59,8 @@ const SearchBar = ({ placeholder }) => {
     setFiltered([]);
   }
 
-  const openMoviePlayer = (id) => { 
-    navigate(`/Movies/${id}`); 
+  const openMoviePlayer = (id) => {
+    navigate(`/Movies/${id}`);
   }
 
 
@@ -56,7 +68,7 @@ const SearchBar = ({ placeholder }) => {
     <div className="relative flex items-center justify-center h-20 px-5">
       <div className="relative w-full max-w-md">
         {/* Search Input */}
-        <div className="flex items-center bg-[#1e1e1e] rounded-lg px-4 py-2 shadow-lg border border-[#2d2d2d] focus-within:border-[#2563eb] focus-within:ring-2 focus-within:ring-[#2563eb]/50 transition-all duration-300">
+        <div className="flex items-center bg-[#1e1e1e] rounded-lg px-4 py-2 shadow-lg border border-[#2d2d2d] focus-within:border-[#2563eb] focus-within:ring-2 focus-within:ring-[#2563eb]/50 transition-all duration-300 z-50">
           <Search className="text-gray-400 w-5 h-5 mr-2" />
           <input
             type="text"
@@ -72,12 +84,24 @@ const SearchBar = ({ placeholder }) => {
 
         {/* Dropdown Suggestion Box */}
         {filtered.length > 0 && (
-          <div className="absolute top-full mt-3 w-full max-h-80 overflow-y-auto bg-[#1f1f1f]/95 backdrop-blur-md rounded-lg shadow-2xl border border-[#2d2d2d] z-50 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent scrollbar-hide::-webkit-scrollbar scrollbar-hide">
+          <div className="absolute top-full mt-3 w-full max-h-80 overflow-y-auto bg-[#1f1f1f]/95 backdrop-blur-md rounded-lg shadow-2xl border border-[#2d2d2d] z-50 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent scrollbar-hide::-webkit-scrollbar scrollbar-hide"
+
+            onWheel={(e) => {
+              const target = e.currentTarget;
+              const atTop = target.scrollTop === 0;
+              const atBottom = target.scrollHeight - target.scrollTop === target.clientHeight;
+
+              if ((atTop && e.deltaY < 0) || (atBottom && e.deltaY > 0)) {
+                e.preventDefault();
+              }
+            }}
+          >
+
             {filtered.slice(0, 50).map((movie, index) => (
               <div
                 key={index}
                 className="flex justify-between items-center px-4 py-3 cursor-pointer hover:bg-[#2d2d2d] transition-colors duration-200"
-                onClick={ () => openMoviePlayer(movie.id) }
+                onClick={() => openMoviePlayer(movie.id)}
               >
                 <span className="text-gray-200 text-sm font-medium truncate">
                   {highlightMatch(movie.title, query)}

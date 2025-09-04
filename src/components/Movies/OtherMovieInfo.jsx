@@ -9,7 +9,7 @@ const OtherMovieInfo = ({ id }) => {
       <h3 className="text-gray-400 text-lg font-medium tracking-wide uppercase">
         Other Details
       </h3>
-      <div className='flex flex-col mt-2 text-gray-300  max-md:text-[16px] max-lg:text-16px] max-xl:text-lg max-2xl:text-[18px]'>
+      <div className='flex flex-col mt-2 text-gray-300  max-md:text-[16px] max-lg:text-16px] max-xl:text-lg max-2xl:text-[18px] text-[18px]'>
         <p>Directed by - {movie.director}</p>
         <p>Released On - {movie.release_date}</p>
         <p>Rating - {movie.rating}</p>

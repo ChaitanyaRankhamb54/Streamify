@@ -8,11 +8,13 @@ import PodCasts from './pages/PodCasts/PodCasts'
 import MoviePlayer from './components/Movies/MoviePlayer'
 import SeeMovies from './pages/Movies/SeeMovies'
 import Authentication from './pages/Authentication/Authentication'
+import ScrollToTop from './components/ScrollOnTop'
 
 
 const App = () => {
   return (
     <Router>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/Movies" element={<Movies />} />

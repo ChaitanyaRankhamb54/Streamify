@@ -127,7 +127,7 @@ export default function Example() {
       </div>
 
       <DisclosurePanel className="lg:hidden">
-        <div className="space-y-1 px-2 pt-2 pb-3">
+        <div className="space-y-1 px-2 pt-2 pb-3 bg-[#1e1e1e]">
           {navLinks.map((item) => (
             <DisclosureButton
               key={item.name}

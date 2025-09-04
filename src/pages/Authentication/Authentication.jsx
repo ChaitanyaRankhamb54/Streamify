@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FaGoogle, FaGithub, FaEye, FaEyeSlash } from "react-icons/fa";
 import logo from "../../assets/logo.png";
+import axios from "axios";   // ✅ import axios
 
 const Authentication = ({ formType }) => {
   const [isLogin, setIsLogin] = useState(null);
@@ -15,8 +16,8 @@ const Authentication = ({ formType }) => {
     password: ""
   });
 
-  const [emailError, setEmailError] = useState("");        // Email error message
-  const [passwordError, setPasswordError] = useState("");  // Password error message
+  const [emailError, setEmailError] = useState("");        
+  const [passwordError, setPasswordError] = useState("");  
 
   useEffect(() => {
     setIsLogin(formType);
@@ -30,7 +31,6 @@ const Authentication = ({ formType }) => {
       setSignupdata((prev) => ({ ...prev, [name]: value }));
     }
 
-    // Clear error as user types
     if (name === "email") setEmailError("");
     if (name === "password") setPasswordError("");
   };
@@ -70,35 +70,30 @@ const Authentication = ({ formType }) => {
 
     const dataToSend = isLogin ? logindata : signupdata;
 
-    // Required fields
     const requiredFields = isLogin
       ? ["email", "password"]
       : ["name", "email", "password"];
 
-    // Check for missing fields
     const missingFields = requiredFields.filter(
       (field) => !dataToSend[field] || dataToSend[field].trim() === ""
     );
 
-    // if Form is valid, proceed with API call
     if (valid) {
       try {
-        const response = await fetch(`http://localhost:8000/user/${isLogin ? "login" : "signup"}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(isLogin ? logindata : signupdata),
-        });
+        const response = await axios.post(
+          `http://localhost:8000/user/${isLogin ? "login" : "signup"}`,
+          dataToSend,
+          { headers: { "Content-Type": "application/json" } }
+        );
 
-        const data = await response.json();
-        console.log(data);
-
-        if (response.ok) {
-          console.log("Form submitted successfully");
-        } else {
-          console.error("Error submitting form: ", data.message);
-        }
+        console.log(response.data);
+        console.log("Form submitted successfully");
       } catch (error) {
-        console.error("Network error:", error);
+        if (error.response) {
+          console.error("Error submitting form:", error.response.data.message);
+        } else {
+          console.error("Network error:", error.message);
+        }
       }
     }
   };
@@ -119,7 +114,6 @@ const Authentication = ({ formType }) => {
 
         {/* Form */}
         <form className="mt-6 space-y-5">
-          {/* Username */}
           {!isLogin && (
             <div>
               <label className="block text-sm font-medium text-gray-300">

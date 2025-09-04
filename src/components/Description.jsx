@@ -11,7 +11,7 @@ const Description = ({ id }) => {
         Description
       </h3>
       {/* movie description */}
-      <p className='text-gray-300 text-justify mt-2 max-md:text-[16px] max-xl:text-lg max-2xl:text-[18px]'
+      <p className='text-gray-300 text-justify mt-2 max-md:text-[16px] max-xl:text-lg max-2xl:text-[18px] text-[18px]'
       >{movie.description}</p>
     </div>
   )
